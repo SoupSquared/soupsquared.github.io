@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Power BI Project | Daniel Hillis</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="site-header">
+    <a class="logo" href="index.html#home">Daniel Hillis | Portfolio</a>
+    <nav>
+      <ul>
+        <li><a href="index.html#home">Home</a></li>
+        <li><a href="index.html#work">Project Showcase</a></li>
+        <li><a href="index.html#resume">Resume</a></li>
+        <li><a href="index.html#extras">Additional</a></li>
+        <li><a href="index.html#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <section class="detail">
+      <div class="container narrow">
+        <a class="back-link" href="index.html#work">&larr; Back to Project Showcase</a>
+        <h1>Power BI Project</h1>
+        <p class="meta">Coursework &middot; 2026</p>
+
+        <div class="carousel" aria-label="Project images">
+  <button class="carousel-btn prev" aria-label="Previous image">&#10094;</button>
+
+  <div class="carousel-track">
+    <figure class="slide active">
+      <img src="images/PowerBI1.png" alt="Image of a Power BI dashboard.">
+      <figcaption>Showcasing best and worst products.</figcaption>
+    </figure>
+    <figure class="slide">
+      <img src="images/PowerBI2.png" alt="Image of a Power BI dashboard.">
+      <figcaption>Showcasing weekly/monthly/yearly profit.</figcaption>
+    </figure>
+  </div>
+
+  <button class="carousel-btn next" aria-label="Next image">&#10095;</button>
+  <div class="carousel-count"></div>
+</div>
+
+        <h2>Overview</h2>
+        <p>
+          As a final assignment in one of my courses, I was tasked with learning Power BI from scratch
+
+          and utilizing the Contoso Microsoft Data Warehouse to showcase some information. I was given
+
+          a week to completely learn the program with little guide. This project showcases my proficiency
+
+          in SQL and my ability to quickly learn and adapt for the completion of projects.
+        </p>
+
+        <h2>Skills Highlighted</h2>
+        <p><strong>Primary:</strong> SQL, Power BI.</p>
+        <p><strong>Secondary:</strong> Research, time management.</p>
+
+        <p>
+          <a class="btn btn-outline" href="work2.html">&larr; Previous</a>
+          <a class="btn" href="index.html#work">Back to all works</a>
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>&copy; 2026 Daniel Hillis. All rights reserved.</p>
+  </footer>
+
+  <script>
+    document.querySelectorAll('.carousel').forEach(function (carousel) {
+      var slides = carousel.querySelectorAll('.slide');
+      var count = carousel.querySelector('.carousel-count');
+      var index = 0;
+
+      function show(i) {
+        index = (i + slides.length) % slides.length;   // wraps around at both ends
+        slides.forEach(function (s, n) { s.classList.toggle('active', n === index); });
+        count.textContent = (index + 1) + ' / ' + slides.length;
+      }
+
+      carousel.querySelector('.prev').addEventListener('click', function () { show(index - 1); });
+      carousel.querySelector('.next').addEventListener('click', function () { show(index + 1); });
+
+      // Left and right arrow keys work while the carousel has focus
+      carousel.tabIndex = 0;
+      carousel.addEventListener('keydown', function (e) {
+        if (e.key === 'ArrowLeft') show(index - 1);
+        if (e.key === 'ArrowRight') show(index + 1);
+      });
+
+      show(0);
+    });
+  </script>
+
+</body>
+</html>

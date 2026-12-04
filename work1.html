@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NCR Manager Website | Daniel Hillis</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="site-header">
+    <a class="logo" href="index.html#home">Daniel Hillis | Portfolio</a>
+    <nav>
+      <ul>
+        <li><a href="index.html#home">Home</a></li>
+        <li><a href="index.html#work">Project Showcase</a></li>
+        <li><a href="index.html#resume">Resume</a></li>
+        <li><a href="index.html#extras">Additional</a></li>
+        <li><a href="index.html#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <section class="detail">
+      <div class="container narrow">
+        <a class="back-link" href="index.html#work">&larr; Back to Project Showcase</a>
+        <h1>NCR Manager Website</h1>
+        <p class="meta">Coursework &middot; 2025</p>
+
+        <div class="carousel" aria-label="Project images">
+  <button class="carousel-btn prev" aria-label="Previous image">&#10094;</button>
+
+  <div class="carousel-track">
+    <figure class="slide active">
+      <img src="images/WebsiteDatabase.png" alt="Image of the database page.">
+      <figcaption>Database overview.</figcaption>
+    </figure>
+    <figure class="slide">
+      <img src="images/WebsiteLogin.png" alt="Image of the login page.">
+      <figcaption>Login page.</figcaption>
+    </figure>
+    <figure class="slide">
+      <img src="images/WebsiteForm.png" alt="Image of the form filling page.">
+      <figcaption>Report filling page.</figcaption>
+    </figure>
+  </div>
+
+  <button class="carousel-btn next" aria-label="Next image">&#10095;</button>
+  <div class="carousel-count"></div>
+</div>
+
+        <h2>Overview</h2>
+        <p>
+          In collaboration with my team, we built a website for a mock client to streamline their email-based system of filling out and transferring
+
+          Non-conformance reports. Both active and historical reports could be easily seen at a glance; reports could
+
+          be transferred between members, filled out, and converted directly to a PDF to be sent externally.
+
+          My team had tasked me with building the database system from the ground up using JavaScript, as it was specifically requested
+
+          to avoid using an external database system. I had encountered multiple hurdles along the way, but in the end managed to
+
+          build a simple yet robust locally saved, text file based database system inside of the website itself.
+        </p>
+
+        <h2>Skills Highlighted</h2>
+        <p><strong>Primary:</strong> HTML, CSS, JavaScript.</p>
+        <p><strong>Secondary:</strong> Teamwork, communication, problem solving.</p>
+
+        <p><a class="btn" href="work2.html">Next: Unity-made Video Game &rarr;</a></p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>&copy; 2026 Daniel Hillis. All rights reserved.</p>
+  </footer>
+
+  <script>
+    document.querySelectorAll('.carousel').forEach(function (carousel) {
+      var slides = carousel.querySelectorAll('.slide');
+      var count = carousel.querySelector('.carousel-count');
+      var index = 0;
+
+      function show(i) {
+        index = (i + slides.length) % slides.length;   // wraps around at both ends
+        slides.forEach(function (s, n) { s.classList.toggle('active', n === index); });
+        count.textContent = (index + 1) + ' / ' + slides.length;
+      }
+
+      carousel.querySelector('.prev').addEventListener('click', function () { show(index - 1); });
+      carousel.querySelector('.next').addEventListener('click', function () { show(index + 1); });
+
+      // Left and right arrow keys work while the carousel has focus
+      carousel.tabIndex = 0;
+      carousel.addEventListener('keydown', function (e) {
+        if (e.key === 'ArrowLeft') show(index - 1);
+        if (e.key === 'ArrowRight') show(index + 1);
+      });
+
+      show(0);
+    });
+  </script>
+
+</body>
+</html>
